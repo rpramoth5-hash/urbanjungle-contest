@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Best Excuse to Extend the Weekend — Urban Jungle Soho Backpack Giveaway 🎒</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jungle: #2D3B28;
+  --moss: #4A5E3C;
+  --fern: #6B8F50;
+  --sage: #8BAD72;
+  --bark: #3E2C1C;
+  --sand: #E8DCC8;
+  --cream: #F5F0E6;
+  --paper: #FBF8F2;
+  --red-tag: #D94035;
+  --ink: #1A1A17;
+  --muted: #7A7A6E;
+  --card-bg: rgba(45,59,40,0.04);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── Leaf particles ── */
+.leaves { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+.leaf {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(-40px) translateX(0) rotate(0deg); opacity:0; }
+  8%   { opacity:.45; }
+  85%  { opacity:.35; }
+  100% { transform: translateY(105vh) translateX(80px) rotate(540deg); opacity:0; }
+}
+
+/* ── Instagram Banner ── */
+.ig-top, .ig-bottom {
+  background: var(--jungle);
+  text-align: center;
+  padding: .55rem 1rem;
+  font-size: .62rem;
+  font-weight: 600;
+  color: var(--sage);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.ig-top a, .ig-bottom a { color: var(--sage); text-decoration: none; transition: color .3s; }
+.ig-top a:hover, .ig-bottom a:hover { color: #fff; }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(107,143,80,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(62,44,28,0.05) 0%, transparent 50%),
+    linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--jungle);
+  color: var(--sage);
+  font-size: .5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: .35rem 1.2rem;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  animation: fadeDown .7s ease .2s both;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(2.8rem, 9vw, 5.5rem);
+  line-height: .95;
+  color: var(--jungle);
+  margin-bottom: .8rem;
+  animation: fadeDown .7s ease .35s both;
+}
+.hero h1 .accent { color: var(--red-tag); }
+
+.hero-sub {
+  font-size: clamp(.78rem, 2.2vw, .92rem);
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  animation: fadeDown .7s ease .5s both;
+}
+
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ── Sick Leave Card ── */
+.excuse-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(45,59,40,0.1);
+  border-radius: 8px;
+  padding: 2.2rem 2rem 2rem;
+  max-width: 460px;
+  width: 100%;
+  text-align: left;
+  box-shadow: 0 20px 60px rgba(45,59,40,0.08), 0 2px 8px rgba(0,0,0,0.03);
+  animation: cardPop .6s ease .7s both;
+  transform-origin: center bottom;
+}
+@keyframes cardPop {
+  from { opacity:0; transform:scale(.94) translateY(20px); }
+  to { opacity:1; transform:scale(1) translateY(0); }
+}
+
+.stamp {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: var(--red-tag);
+  color: #fff;
+  font-family: 'Bebas Neue', cursive;
+  font-size: .72rem;
+  letter-spacing: 2px;
+  padding: .3rem 1rem;
+  border-radius: 2px;
+  transform: rotate(2deg);
+  box-shadow: 0 3px 10px rgba(217,64,53,0.25);
+}
+
+.excuse-header {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px dashed rgba(45,59,40,0.15);
+}
+.excuse-date { font-size: .55rem; color: var(--muted); font-weight: 500; letter-spacing: .5px; }
+.excuse-to { font-size: .6rem; color: var(--moss); font-weight: 700; }
+
+.excuse-body {
+  font-family: 'Caveat', cursive;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--bark);
+  margin-bottom: 1.2rem;
+}
+.excuse-body .hl {
+  background: linear-gradient(transparent 55%, rgba(107,143,80,0.2) 55%);
+  font-weight: 700;
+}
+
+.excuse-sign {
+  text-align: right;
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: var(--moss);
+  font-weight: 600;
+}
+
+.excuse-footer {
+  margin-top: 1rem;
+  padding-top: .8rem;
+  border-top: 1px dashed rgba(45,59,40,0.15);
+  font-size: .52rem;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: .3px;
+}
+
+/* ── Section ── */
+.section {
+  position: relative;
+  padding: 4.5rem 1.5rem;
+  z-index: 1;
+}
+.section-tag {
+  display: inline-block;
+  font-size: .5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: .6rem;
+}
+.section h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  color: var(--jungle);
+  margin-bottom: .4rem;
+}
+.section-desc {
+  font-size: .72rem;
+  color: var(--muted);
+  max-width: 400px;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* ── Excuse Gallery ── */
+.excuse-gallery {
+  background: var(--cream);
+  text-align: center;
+}
+.excuses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.excuse-tile {
+  background: #fff;
+  border: 1px solid rgba(45,59,40,0.08);
+  border-radius: 8px;
+  padding: 1.5rem 1.3rem;
+  text-align: left;
+  transition: all .3s ease;
+  cursor: default;
+}
+.excuse-tile:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(45,59,40,0.1); }
+.tile-emoji { font-size: 1.5rem; margin-bottom: .6rem; display: block; }
+.tile-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: .95rem;
+  letter-spacing: 1px;
+  color: var(--jungle);
+  margin-bottom: .3rem;
+}
+.tile-text {
+  font-family: 'Caveat', cursive;
+  font-size: .88rem;
+  color: var(--bark);
+  line-height: 1.55;
+}
+.tile-tag {
+  display: inline-block;
+  margin-top: .7rem;
+  font-size: .48rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--red-tag);
+  background: rgba(217,64,53,0.06);
+  padding: .2rem .6rem;
+  border-radius: 2px;
+}
+
+/* ── Why I Deserve It ── */
+.why-section { text-align: center; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.why-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(45,59,40,0.06);
+  border-radius: 8px;
+  padding: 1.3rem 1.1rem;
+  text-align: center;
+  transition: all .3s ease;
+}
+.why-card:hover { background: rgba(45,59,40,0.07); transform: translateY(-2px); }
+.why-icon { font-size: 1.4rem; margin-bottom: .5rem; display: block; }
+.why-card h3 { font-size: .7rem; font-weight: 700; color: var(--jungle); margin-bottom: .25rem; }
+.why-card p { font-size: .58rem; color: var(--muted); line-height: 1.55; }
+
+/* ── Comment Section ── */
+.comment-section {
+  background: var(--cream);
+  text-align: center;
+}
+.comment-box {
+  background: #fff;
+  border: 1px solid rgba(45,59,40,0.1);
+  border-radius: 8px;
+  padding: 1.8rem 1.5rem;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+.comment-user {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+.comment-avatar {
+  width: 32px; height: 32px;
+  background: var(--jungle);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .6rem; color: var(--sage); font-weight: 700;
+}
+.comment-handle { font-size: .68rem; font-weight: 700; color: var(--jungle); }
+.comment-text {
+  font-size: .74rem;
+  color: var(--ink);
+  line-height: 1.75;
+  margin-bottom: .8rem;
+}
+.comment-text .tag { color: var(--moss); font-weight: 600; }
+.comment-hashtags {
+  font-size: .6rem;
+  color: var(--moss);
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+/* ── CTA ── */
+.cta {
+  background: var(--jungle);
+  text-align: center;
+  padding: 4rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(107,143,80,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  color: var(--sage);
+  margin-bottom: .5rem;
+  position: relative;
+}
+.cta p {
+  font-size: .72rem;
+  color: rgba(139,173,114,0.7);
+  max-width: 380px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.7;
+  position: relative;
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--sage);
+  color: var(--jungle);
+  font-weight: 700;
+  font-size: .68rem;
+  padding: .8rem 2.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: .5px;
+  transition: all .3s ease;
+  position: relative;
+}
+.cta-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.cta-deadline {
+  margin-top: 1.2rem;
+  font-size: .55rem;
+  color: rgba(139,173,114,0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+/* ── Footer ── */
+.footer-main {
+  background: var(--ink);
+  text-align: center;
+  padding: 1.2rem 1rem .8rem;
+}
+.footer-main .ig-link {
+  font-size: .65rem;
+  font-weight: 700;
+  color: var(--sage);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.footer-main .made {
+  font-size: .42rem;
+  color: rgba(255,255,255,0.12);
+  margin-top: .4rem;
+}
+
+/* ── Scroll reveals ── */
+.reveal { opacity:0; transform:translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@media (max-width: 500px) {
+  .excuse-card { padding: 1.6rem 1.3rem 1.4rem; }
+  .excuses-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- IG Banner Top -->
+<div class="ig-top">📸 Follow the journey → <a href="https://instagram.com/ink__and__papers" target="_blank">@ink__and__papers</a></div>
+
+<!-- Floating Leaves -->
+<div class="leaves" id="leaves"></div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-tag">Urban Jungle Bags — Giveaway Alert 🎁</div>
+  <h1>THE <span class="accent">SOHO</span><br>BACKPACK</h1>
+  <p class="hero-sub">They asked for the best excuse to extend the weekend. I wrote a whole sick leave application. Here's my entry.</p>
+
+  <div class="excuse-card">
+    <div class="stamp">SICK LEAVE</div>
+    <div class="excuse-header">
+      <div>
+        <div class="excuse-date">Monday, 5th May 2026</div>
+        <div class="excuse-to">To: My Boss</div>
+      </div>
+    </div>
+    <div class="excuse-body">
+      Dear Sir/Ma'am,<br><br>
+      I regret to inform you that I cannot come to office today. My backpack broke on Sunday and I've been diagnosed with <span class="hl">Bag Separation Anxiety</span>.<br><br>
+      The doctor says the only known cure is the <span class="hl">Urban Jungle Soho Backpack</span> — but until I win it, I must rest at home and avoid any bag-related triggers (offices, commutes, adulting).<br><br>
+      I'll return once my emotional support backpack arrives. <br><br>
+      Side effects: binge-watching, overthinking about pocket compartments, refreshing @urbanjunglebags every 5 minutes.
+    </div>
+    <div class="excuse-sign">— Yours sincerely, a bag-less soul 🥲</div>
+    <div class="excuse-footer">📎 Attached: Doctor's note (just trust me) &nbsp;|&nbsp; Duration: Until Soho arrives</div>
+  </div>
+</section>
+
+<!-- ═══ EXCUSE GALLERY ═══ -->
+<section class="section excuse-gallery">
+  <div class="section-tag">Backup Excuses</div>
+  <h2>MORE REASONS I CAN'T COME IN</h2>
+  <p class="section-desc" style="margin-left:auto;margin-right:auto;">In case one excuse wasn't enough, here are my alternate sick-day stories:</p>
+
+  <div class="excuses-grid">
+    <div class="excuse-tile reveal">
+      <span class="tile-emoji">🌿</span>
+      <div class="tile-title">The Botanical Defense</div>
+      <div class="tile-text">"My houseplant is having a bad day and I'm the only one it trusts. Can't leave it alone — we're working through some root issues."</div>
+      <div class="tile-tag">Severity: Critical</div>
+    </div>
+    <div class="excuse-tile reveal">
+      <span class="tile-emoji">🎒</span>
+      <div class="tile-title">The Backpack Paradox</div>
+      <div class="tile-text">"I can't come to work without a proper backpack. I can't get a proper backpack without winning one. I can't win one without staying home to comment. It's a vicious cycle."</div>
+      <div class="tile-tag">Severity: Infinite Loop</div>
+    </div>
+    <div class="excuse-tile reveal">
+      <span class="tile-emoji">☕</span>
+      <div class="tile-title">The Monday Malfunction</div>
+      <div class="tile-text">"My body hasn't received the Monday software update yet. Still running on Weekend OS. Expected reboot: Tuesday. Maybe."</div>
+      <div class="tile-tag">Severity: System Failure</div>
+    </div>
+    <div class="excuse-tile reveal">
+      <span class="tile-emoji">🧳</span>
+      <div class="tile-title">The Chennai Special</div>
+      <div class="tile-text">"Chennai auto drivers saw me without a backpack and refused to take me. Said I look like a tourist. Can't commute. Stuck at home."</div>
+      <div class="tile-tag">Severity: No Transport</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY I DESERVE IT ═══ -->
+<section class="section why-section">
+  <div class="section-tag">Why I Deserve the Soho</div>
+  <h2>THE CASE FOR ME</h2>
+  <p class="section-desc" style="margin-left:auto;margin-right:auto;">A quick breakdown of why the Soho Backpack and I are meant to be:</p>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">💼</span>
+      <h3>Daily Commuter</h3>
+      <p>Chennai heat + office gear needs a bag that can take it all</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">📓</span>
+      <h3>Notebook Hoarder</h3>
+      <p>My ink & papers obsession needs room — lots of room</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🎒</span>
+      <h3>Current Bag: RIP</h3>
+      <p>Zipper broke, straps fading, pocket has a hole. It's time.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💚</span>
+      <h3>Actual Fan</h3>
+      <p>Been eyeing Urban Jungle bags since forever — this is destiny</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">📸</span>
+      <h3>Content Creator</h3>
+      <p>Will give it the @ink__and__papers spotlight it deserves</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">✍️</span>
+      <h3>Wrote This Whole Page</h3>
+      <p>If effort counts, I think I've made my case pretty clear</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MY COMMENT ═══ -->
+<section class="section comment-section">
+  <div class="section-tag">My Actual Comment</div>
+  <h2>THE COMMENT DROP</h2>
+  <p class="section-desc" style="margin-left:auto;margin-right:auto;">Here's what I'm dropping in the comments:</p>
+
+  <div class="comment-box reveal">
+    <div class="comment-user">
+      <div class="comment-avatar">P</div>
+      <div class="comment-handle">@ink__and__papers</div>
+    </div>
+    <div class="comment-text">
+      "Boss, I can't come in today — my backpack broke and I've been diagnosed with <strong>Bag Separation Anxiety</strong>. The doctor says the only cure is the Urban Jungle Soho Backpack. Until I win it, I must rest at home and avoid all bag-related triggers: offices, commutes, adulting, and functional zippers. Side effects: refreshing <span class="tag">@urbanjunglebags</span> every 5 minutes. Prescription: 1 Soho Backpack, stat. 🎒💚"
+    </div>
+    <div class="comment-hashtags">
+      #UrbanJungle #SohoBackpack #GiveawayAlert #MondayExcuse #WeekendExtension #BagSeparationAnxiety #ChennaiLife
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <h2>🎒 PICK ME, URBAN JUNGLE!</h2>
+  <p>I wrote an entire sick leave application and built a website for it. If that's not dedication, I don't know what is.</p>
+  <a href="https://instagram.com/urbanjunglebags" target="_blank" class="cta-btn">Visit @urbanjunglebags →</a>
+  <div class="cta-deadline">Winner announced: Monday, 4th May 2026</div>
+</section>
+
+<!-- IG Banner Bottom -->
+<div class="ig-bottom">✨ Made with love by <a href="https://instagram.com/ink__and__papers" target="_blank">@ink__and__papers</a> ✨</div>
+
+<!-- Footer -->
+<div class="footer-main">
+  <a href="https://instagram.com/ink__and__papers" target="_blank" class="ig-link">📸 @ink__and__papers</a>
+  <div class="made">crafted with obsession & zero sick days were harmed</div>
+</div>
+
+<script>
+// Floating leaves
+const leafContainer = document.getElementById('leaves');
+const leafEmojis = ['🍃','🌿','🍂','🌱','☘️'];
+for (let i = 0; i < 18; i++) {
+  const leaf = document.createElement('div');
+  leaf.className = 'leaf';
+  leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+  leaf.style.left = Math.random() * 100 + '%';
+  leaf.style.fontSize = (0.7 + Math.random() * 1) + 'rem';
+  leaf.style.animationDuration = (12 + Math.random() * 18) + 's';
+  leaf.style.animationDelay = (Math.random() * 15) + 's';
+  leafContainer.appendChild(leaf);
+}
+
+// Scroll reveals
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
